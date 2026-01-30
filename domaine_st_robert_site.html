@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domaine Saint Robert – Huiles d'Olive de Provence</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Open+Sans&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Open Sans',sans-serif;background:#f5f5f5;color:#333}
+header{background:url('https://images.unsplash.com/photo-1506806732259-39c2d0268443');background-size:cover;color:white;padding:80px 20px;text-align:center}
+header h1{font-family:'Playfair Display';font-size:48px}
+nav{background:#2f4f2f;padding:15px;position:sticky;top:0;text-align:center}
+nav a{color:white;margin:10px;text-decoration:none;font-weight:bold}
+section{background:white;margin:40px auto;padding:40px;max-width:1000px;border-radius:12px;box-shadow:0 0 10px rgba(0,0,0,0.1)}
+h2{font-family:'Playfair Display';color:#2f4f2f}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.product{border:1px solid #ddd;padding:20px;border-radius:10px;text-align:center}
+button{background:#2f4f2f;color:white;border:none;padding:10px 15px;border-radius:5px;cursor:pointer}
+#cart{position:fixed;right:20px;bottom:20px;background:white;padding:20px;width:250px;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,0.2)}
+footer{background:#2f4f2f;color:white;text-align:center;padding:30px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Domaine Saint Robert</h1>
+<p>Huiles d'olive de Provence – Depuis 1908</p>
+</header>
+
+<nav>
+<a href="#home">Accueil</a>
+<a href="#history">Histoire</a>
+<a href="#olivier">Olivier Fouques</a>
+<a href="#products">Nos Huiles</a>
+<a href="#shop">Boutique</a>
+<a href="#policies">Politiques</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section id="home">
+<h2>Bienvenue</h2>
+<p>Le Domaine Saint Robert produit des huiles d’olive vierges extra issues d’un savoir-faire transmis depuis trois générations. Nos huiles sont extraites à froid dans les 24 heures suivant la récolte afin de préserver toutes leurs qualités.</p>
+</section>
+
+<section id="history">
+<h2>Histoire du Domaine</h2>
+<p>Créé en 1908 à Hyères, le Domaine Saint Robert est un domaine familial dédié à la production d’huiles d’olive de qualité. Depuis plus d’un siècle, chaque génération transmet son savoir-faire avec passion.</p>
+</section>
+
+<section id="olivier">
+<h2>Olivier Fouques</h2>
+<p>Arrière-petit-fils du fondateur, Olivier Fouques dirige le domaine depuis 2007. Passionné et exigeant, il supervise chaque étape de production afin de garantir des huiles authentiques et raffinées.</p>
+</section>
+
+<section id="products">
+<h2>Nos Huiles</h2>
+<div class="products">
+<div class="product">
+<h3>La Mistralou</h3>
+<p>Huile fraîche et verte</p>
+<p>15 €</p>
+<button onclick="addToCart('La Mistralou',15)">Ajouter au panier</button>
+</div>
+<div class="product">
+<h3>Le Cios des Perdix</h3>
+<p>Huile douce et onctueuse</p>
+<p>22 €</p>
+<button onclick="addToCart('Le Cios des Perdix',22)">Ajouter au panier</button>
+</div>
+<div class="product">
+<h3>Les Hautes Collines</h3>
+<p>Huile AOC, olives cueillies à la main</p>
+<p>25 €</p>
+<button onclick="addToCart('Les Hautes Collines',25)">Ajouter au panier</button>
+</div>
+</div>
+</section>
+
+<section id="shop">
+<h2>Boutique</h2>
+<p>Ajoutez vos produits au panier et finalisez votre commande par email.</p>
+</section>
+
+<section id="policies">
+<h2>Politiques</h2>
+<h3>Politique de livraison</h3>
+<p>Livraison sous 5 à 7 jours ouvrés.</p>
+<h3>Politique de retour</h3>
+<p>Retours acceptés sous 14 jours.</p>
+<h3>Politique de confidentialité</h3>
+<p>Vos données sont utilisées uniquement pour le traitement des commandes.</p>
+<h3>Mentions légales</h3>
+<p>Domaine Saint Robert – Hyères – France</p>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p>124 chemin de la Roquette – 83400 Hyères</p>
+<p>Téléphone : 04.04.66.83.56</p>
+<p>Email : contact@saintrobert.fr</p>
+</section>
+
+<div id="cart">
+<h3>Panier</h3>
+<ul id="cartItems"></ul>
+<p>Total : <span id="total">0</span> €</p>
+</div>
+
+<footer>
+<p>© 2026 Domaine Saint Robert – Tous droits réservés</p>
+</footer>
+
+<script>
+let total=0;
+function addToCart(name,price){
+let li=document.createElement('li');
+li.textContent=name+' - '+price+' €';
+document.getElementById('cartItems').appendChild(li);
+total+=price;
+document.getElementById('total').textContent=total;
+}
+</script>
+
+</body>
+</html>
